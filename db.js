@@ -1,7 +1,8 @@
 // mongoose to connect server to database
 const mongoose = require("mongoose");
 
-const mongoURL = 'mongodb://127.0.0.1:27017/hotels';
+// const mongoURL = process.env.USER_URL_LOCAL;
+const mongoURL= process.env.USER_URL;
 
 mongoose.connect(mongoURL)        //connect to database
 // mongoose maintains a default object connection represnting mongodb connection

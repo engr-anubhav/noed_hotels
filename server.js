@@ -1,6 +1,9 @@
+require('dotenv').config();
 const express = require ("express");
 const app = new express();
 const db = require("./db");
+
+const PORT = process.env.PORT || 5000;
 
 const bodyPraser = require('body-parser');  //convering json into object and store in req.body
 app.use(bodyPraser.json());
@@ -15,6 +18,6 @@ app.get('/',(req,res)=>{
     res.send("hello");
 })
 
-app.listen(5000, ()=>{
-    console.log("listining");
+app.listen(PORT, ()=>{
+    console.log(`Server is listening on port ${PORT}`);
 })
